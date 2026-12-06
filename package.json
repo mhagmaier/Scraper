@@ -1,0 +1,32 @@
+{
+  "name": "trawl",
+  "version": "1.0.0",
+  "description": "Self-hosted scraping API: proxy rotation, block detection, retries, headless rendering, extraction.",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --no-warnings --test --test-concurrency=1 test/*.test.js",
+    "start": "node --no-warnings bin/server.js"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "fastify": "^5.12.8",
+    "turndown": "^7.2.5",
+    "undici": "^8.14.1"
+  },
+  "bin": {
+    "trawl": "bin/cli.js"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.45"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}

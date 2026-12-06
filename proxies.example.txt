@@ -1,0 +1,11 @@
+# Copy to proxies.txt. One proxy per line, then optional key=value tags.
+# Formats: full URL, host:port, or host:port:user:pass
+# Tags:  tier=datacenter|premium|ultra   country=us|de|...|*
+# Placeholders: {session} -> sticky session id, {country} -> requested country
+# rotating=true marks a gateway that changes exit IP by itself (implied by {session})
+# With no proxies.txt, requests go out directly from this machine.
+
+# http://user:pass@203.0.113.10:8000            tier=datacenter country=us
+# 203.0.113.11:8000:user:pass                    tier=datacenter country=de
+# http://customer-USER-cc-{country}-sessid-{session}:PASS@residential.example.net:7777  tier=premium
+# http://USER-session-{session}:PASS@unblocker.example.net:9000                        tier=ultra country=*
